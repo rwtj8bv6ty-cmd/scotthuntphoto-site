@@ -230,7 +230,9 @@ ${statsTag()}
     rockingSrc: '${url('assets/intro/rocking-logo-inverted.png')}',
     ground: false, entry: true, rollTime: 4.5, turns: 1.5, panEase: 3.2,
     links: ${JSON.stringify(links)},
-    onDone: () => { $('skip').hidden = true; requestAnimationFrame(invite); },
+    settleLead: 1.0,
+    onSettling: invite,
+    onDone: () => { $('skip').hidden = true; placeLabels(); },
   });
   const LINKS = ${JSON.stringify(links)};
   // Grey names under each coin, and a gentle one-at-a-time invert so phone users see the coins are buttons.
@@ -244,7 +246,8 @@ ${statsTag()}
   function placeLabels() {
     const c = coins();
     if (c.length < 2) return;
-    const r = c.map((el) => ({ x: el.offsetLeft + el.offsetWidth / 2, top: el.offsetTop, d: el.offsetWidth }));
+    // Read the coins' positions from their style, which is set before they become visible.
+    const r = c.map((el) => { const L = parseFloat(el.style.left) || 0, D = parseFloat(el.style.width) || 0; return { x: L + D / 2, top: parseFloat(el.style.top) || 0, d: D }; });
     const gap = Math.abs(r[1].x - r[0].x);
     labels.forEach((el, i) => {
       el.style.left = r[i].x + 'px';
@@ -261,7 +264,7 @@ ${statsTag()}
     el.addEventListener('mouseenter', () => coins()[i]?.dispatchEvent(new Event('mouseenter')));
     el.addEventListener('mouseleave', () => coins()[i]?.dispatchEvent(new Event('mouseleave')));
   });
-  // When the coins settle, the site titles fade in under them.
+  // The site titles start fading in under the coins about 1 s before the coins stop rocking.
   function invite() {
     placeLabels();
     labels.forEach((el) => el.classList.add('on'));

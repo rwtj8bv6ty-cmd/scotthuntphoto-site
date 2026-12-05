@@ -8,6 +8,8 @@
       rollingSrc: 'rolling-logo.png',
       rockingSrc: 'rocking-logo.png',
       onDone: () => {},        // called when the animation finishes or is skipped
+      onSettling: null,        // optional: called `settleLead` seconds before the coins stop
+      settleLead: 1.0,         //   (the coins' final positions are already set on the buttons)
       ground: false,           // true draws a floor line and specks; false is a plain white stage
       entry: false,            // true: coin rolls in from the left, pan starts at frame centre
       panEase: 0.9,            // with entry: how gently the pan picks up the coin (bigger is gentler)
@@ -45,7 +47,10 @@
     const ROCK_PERIOD = 1.3;
     const ROCK_DECAY = 0.45;
     const ROCK_DUR = 3 * ROCK_PERIOD;   // rocking stops exactly upright
-    const END = TC + Math.max(REB, ROCK_DUR) + 0.8;
+    // STOP is the moment both coins are still. The animation ends (and the
+    // coins become buttons) just after; it used to hold a further 0.8 s.
+    const STOP = TC + Math.max(REB, ROCK_DUR);
+    const END = STOP + 0.1;
 
     const GROUND_COLOR = '#e7e4df';
     const SPECK_COLOR = '#ece9e4';
@@ -98,7 +103,7 @@
       const u = t - TC;
       return target + (x0 + (v0 + w * x0) * u) * Math.exp(-w * u);
     }
-    return { XB, XE, END, rollingX, rockAngle, cameraX, entryCameraX };
+    return { XB, XE, STOP, END, rollingX, rockAngle, cameraX, entryCameraX };
   }
 
   // Small deterministic hash, used to scatter floor specks so motion reads.
@@ -110,7 +115,7 @@
   // -------------------------------------------------------------- Drawing ----
   function mount(container, opts) {
     const o = Object.assign({ rollingSrc: 'rolling-logo.png', rockingSrc: 'rocking-logo.png', onDone: null, ground: false, entry: false, panEase: 0.9, rollTime: 7.5, turns: 3, reflection: true, reflectionStrength: 0.16 }, opts);
-    const { XB, XE, END, rollingX, rockAngle, cameraX, entryCameraX } = makeTimeline(o.rollTime, o.turns);
+    const { XB, XE, STOP, END, rollingX, rockAngle, cameraX, entryCameraX } = makeTimeline(o.rollTime, o.turns);
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'display:block;width:100%;height:100%;';
     container.appendChild(canvas);
@@ -364,11 +369,20 @@
       hoverRaf = requestAnimationFrame(step);
     }
 
-    let running = false, raf = 0, clock = null, done = false;
+    let running = false, raf = 0, clock = null, done = false, settled = false;
+    // Shortly before the coins stop: put the (still hidden) buttons where the
+    // coins will rest, so the page can place the names under them.
+    function settle() {
+      if (settled) return;
+      settled = true;
+      placeButtons(XE, XB);
+      if (o.onSettling) o.onSettling();
+    }
     function finish() {
       if (done) return;
       done = true; running = false; cancelAnimationFrame(raf);
       draw(END);
+      settle();
       if (o.onDone) o.onDone();
     }
     // Time comes from the frame timestamp the browser hands requestAnimationFrame,
@@ -382,6 +396,7 @@
       if (prevNow) frameDt += (Math.min(0.05, (now - prevNow) / 1000) - frameDt) * 0.2;
       prevNow = now;
       draw(Math.max(0, t), frameDt);
+      if (t >= STOP - o.settleLead) settle();
       raf = requestAnimationFrame(tick);
     }
 
@@ -389,7 +404,7 @@
       duration: END,
       async start() {
         await ready;
-        done = false;
+        done = false; settled = false;
         want.a = want.b = hover.a = hover.b = 0;
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce) { finish(); return; }
