@@ -10,6 +10,13 @@
   "cover": "/photos/the-space-between/alabama-hills-1.jpg",
   "photos": [
     {
+      "image": "/photos/the-space-between/natural-world/arboretum-trail.jpg",
+      "title": "Arboretum Trail",
+      "caption": "",
+      "alt": "",
+      "forSale": false
+    },
+    {
       "image": "/photos/the-space-between/baja-2.jpg",
       "title": "Baja",
       "caption": "",
@@ -53,20 +60,6 @@
     },
     {
       "image": "/photos/the-space-between/alabama-hills-2.jpg",
-      "title": "Alabama Hills",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/alabama-hills-3.jpg",
-      "title": "Alabama Hills",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/alabama-hills-4.jpg",
       "title": "Alabama Hills",
       "caption": "",
       "alt": "",
@@ -143,13 +136,6 @@
       "forSale": false
     },
     {
-      "image": "/photos/the-space-between/andes-7.jpg",
-      "title": "Andes",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
       "image": "/photos/the-space-between/andes-8.jpg",
       "title": "Andes",
       "caption": "",
@@ -159,13 +145,6 @@
     {
       "image": "/photos/the-space-between/andes-9.jpg",
       "title": "Andes",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/arboretum-trail.jpg",
-      "title": "Arboretum Trail",
       "caption": "",
       "alt": "",
       "forSale": false
@@ -234,13 +213,6 @@
       "forSale": false
     },
     {
-      "image": "/photos/the-space-between/banff-01.jpg",
-      "title": "Banff",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
       "image": "/photos/the-space-between/bariloche-lake.jpg",
       "title": "Bariloche Lake",
       "caption": "",
@@ -276,14 +248,7 @@
       "forSale": false
     },
     {
-      "image": "/photos/the-space-between/cactus.jpg",
-      "title": "Cactus",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/caddocypruss.jpg",
+      "image": "/photos/the-space-between/natural-world/caddocypruss.jpg",
       "title": "CaddoCypruss",
       "caption": "",
       "alt": "",
@@ -334,13 +299,6 @@
     {
       "image": "/photos/the-space-between/fallen-tree.jpg",
       "title": "Fallen Tree",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/fenceline.jpg",
-      "title": "Fenceline",
       "caption": "",
       "alt": "",
       "forSale": false
@@ -472,13 +430,6 @@
       "forSale": false
     },
     {
-      "image": "/photos/the-space-between/lake-mcdonald.jpg",
-      "title": "Lake McDonald",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
       "image": "/photos/the-space-between/lillies-morocco.jpg",
       "title": "Lillies Morocco",
       "caption": "",
@@ -551,13 +502,6 @@
     {
       "image": "/photos/the-space-between/nmroadside.jpg",
       "title": "NMroadside",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/needles-2.jpg",
-      "title": "Needles",
       "caption": "",
       "alt": "",
       "forSale": false
@@ -677,13 +621,6 @@
     {
       "image": "/photos/the-space-between/thunderhead.jpg",
       "title": "Thunderhead",
-      "caption": "",
-      "alt": "",
-      "forSale": false
-    },
-    {
-      "image": "/photos/the-space-between/tuscan-road.jpg",
-      "title": "Tuscan Road",
       "caption": "",
       "alt": "",
       "forSale": false
@@ -855,6 +792,204 @@
       "caption": "",
       "alt": "",
       "forSale": false
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/grove.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/reflection.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/blue-1.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/blue-2.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/blue-3.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/blue-4.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/blue-5.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/path.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-1.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-2.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-4.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-5.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-6.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-7.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/trinity-forest-8.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/baldy-1.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/burn.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/cave-trail.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/fishery-1.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/lone-cedar.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/mesquite-forest.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/mockingbird.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/park-1.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/park-3.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/park-5.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/quartz-pond.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/quartz.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/slope.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/summit-3.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/summit.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/sunset-trail.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/twin-peaks.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/the-space-between/natural-world/valley.jpg",
+      "title": "",
+      "caption": "",
+      "alt": ""
     }
   ]
 }
