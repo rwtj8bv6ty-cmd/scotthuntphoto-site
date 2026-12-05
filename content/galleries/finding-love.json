@@ -1,5 +1,5 @@
 {
-  "title": "Finding Love",
+  "title": "Renewal",
   "slug": "finding-love",
   "parent": "anthologies",
   "draft": false,
@@ -16,20 +16,8 @@
       "alt": ""
     },
     {
-      "image": "/photos/anthologies/finding-love/boardwalk.jpg",
-      "title": "Boardwalk",
-      "caption": "",
-      "alt": ""
-    },
-    {
       "image": "/photos/anthologies/finding-love/boats.jpg",
       "title": "Boats",
-      "caption": "",
-      "alt": ""
-    },
-    {
-      "image": "/photos/anthologies/finding-love/buffalo-2.jpg",
-      "title": "Buffalo 2",
       "caption": "",
       "alt": ""
     },
@@ -48,6 +36,12 @@
     {
       "image": "/photos/anthologies/finding-love/clouds.jpg",
       "title": "Clouds",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/anthologies/finding-love/buffalo-2.jpg",
+      "title": "Buffalo 2",
       "caption": "",
       "alt": ""
     },
@@ -156,6 +150,12 @@
     {
       "image": "/photos/anthologies/finding-love/pine-cone.jpg",
       "title": "Pine Cone",
+      "caption": "",
+      "alt": ""
+    },
+    {
+      "image": "/photos/anthologies/finding-love/boardwalk.jpg",
+      "title": "Boardwalk",
       "caption": "",
       "alt": ""
     }
