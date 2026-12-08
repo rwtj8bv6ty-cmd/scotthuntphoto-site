@@ -460,8 +460,8 @@ html.full-lock { overflow: hidden; }
 .prose h3 + ul { margin-top: 0; }
 .prose ul li { margin: 0 0 .35em; }
 
-/* Contact page: Instagram icon (Site settings → Photography Instagram). */
-.page-ig { margin: .2em 0 1.6em; }
-.page-ig a { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; opacity: .85; }
-.page-ig a:hover { opacity: 1; color: var(--accent); }
-.page-ig svg { width: 26px; height: 26px; display: block; }
+/* Photography menu: Instagram icon under the pages (Site settings → Photography Instagram). */
+.side-photo .sidebar nav .nav-ig-photo a.photo-ig { display: inline-flex; padding: 8px 0 0; }
+.photo-ig svg { display: block; width: 18px; height: 18px; }
+@media (max-width: 760px) { .side-photo .sidebar nav .nav-ig-photo a.photo-ig { padding-top: 10px; } .photo-ig svg { width: 24px; height: 24px; } }
+.home-menu .photo-ig { color: var(--muted); }

@@ -2,19 +2,19 @@
 
 A plain-language record of design changes to the site. Every change is also kept, with full detail, in the site's GitHub history.
 
-## 7 December 2026: Contact page, Instagram icon and handle
+## 7 December 2026: Instagram icon in the photography menu
 
 Requested by Scott.
 
 - **Before:** the Contact page had a text line, "Instagram: @scotthuntphoto".
-- **After:** the line is replaced by the site's Instagram icon followed by "@scotthuntphoto". The icon and handle are one link to instagram.com/scotthuntphoto and open in a new tab. It is the same icon the Rock'n H menu uses.
-- **How to edit:** Site settings → *Scott Hunt Photography Instagram*. Change the handle there; clear it to hide the icon. It appears on the photography Contact page only.
+- **After:** that line is gone. An Instagram icon now sits in the Scott Hunt Photography menu, directly under Contact, linking to instagram.com/scotthuntphoto (opens in a new tab). On phones it also appears in the menu under the home-page slideshow, between Contact and Rock'n H. It is the same icon the Rock'n H menu uses.
+- **How to edit:** Site settings → *Scott Hunt Photography Instagram*. Change the handle there; clear it to hide the icon.
 - **Files changed:**
   - `.pages.yml`: new Site setting `photoInstagram`.
   - `content/site.json`: `photoInstagram` set to `@scotthuntphoto`.
   - `content/pages/contact.json`: the old text line removed.
-  - `build.mjs`: the Contact page shows the icon and handle from `photoInstagram` (new `igHandle` helper).
-  - `src/style.css`: `.page-ig` styles (26 px icon, handle beside it).
+  - `build.mjs`: new `photoIg` helper; the icon is added after the menu pages in the sidebar and in the phone home menu.
+  - `src/style.css`: `.photo-ig` styles (18 px icon on computers, 24 px on phones).
 - **To undo:** revert this change in GitHub.
 
 ## 7 December 2026: Curriculum Vitae page, Full CV link on About, Instagram on Contact
