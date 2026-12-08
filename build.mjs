@@ -129,6 +129,8 @@ function photoNav(current) {
 
 // Instagram: a handle (@name) or a full link.
 const igHref = (v) => { v = String(v || '').trim(); return !v ? '' : /^https?:/.test(v) ? v : `https://www.instagram.com/${v.replace(/^@/, '')}/`; };
+// The handle to show beside the icon: @name, taken from a handle or a full Instagram link.
+const igHandle = (v) => { v = String(v || '').trim().replace(/\/+$/, ''); return v ? '@' + v.split('/').pop().replace(/^@/, '') : ''; };
 const IG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>';
 
 function rockNav(current) {
@@ -370,8 +372,12 @@ function pageBody(p) {
       : p.contactForm
         ? `<p class="note">The contact form will appear here once a form address is set in Site settings.</p>`
         : '';
+  // The photography Contact page shows an Instagram icon when Site settings has a Photography Instagram.
+  const pageIg = p.side === 'photography' && p.slug === site.contactPageSlug && igHref(site.photoInstagram)
+    ? `<p class="page-ig"><a href="${esc(igHref(site.photoInstagram))}" target="_blank" rel="noopener" aria-label="Instagram: ${esc(igHandle(site.photoInstagram))}">${IG_ICON}<span>${esc(igHandle(site.photoInstagram))}</span></a></p>`
+    : '';
   return `<section class="page-head"><h1>${esc(p.title)}</h1></section>
-<article class="prose${p.image ? ' with-image' : ''}${p.essay ? ' essay' : ''}">${p.image ? `<img class="page-image" src="${img(p.image)}" alt="">` : ''}<div>${p.body || ''}${p.slug === PRINT_INFO_SLUG ? infoSections() : ''}${form}</div></article>`;
+<article class="prose${p.image ? ' with-image' : ''}${p.essay ? ' essay' : ''}">${p.image ? `<img class="page-image" src="${img(p.image)}" alt="">` : ''}<div>${p.body || ''}${p.slug === PRINT_INFO_SLUG ? infoSections() : ''}${pageIg}${form}</div></article>`;
 }
 
 

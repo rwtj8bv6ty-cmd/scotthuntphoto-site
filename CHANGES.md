@@ -2,6 +2,21 @@
 
 A plain-language record of design changes to the site. Every change is also kept, with full detail, in the site's GitHub history.
 
+## 7 December 2026: Contact page, Instagram icon and handle
+
+Requested by Scott.
+
+- **Before:** the Contact page had a text line, "Instagram: @scotthuntphoto".
+- **After:** the line is replaced by the site's Instagram icon followed by "@scotthuntphoto". The icon and handle are one link to instagram.com/scotthuntphoto and open in a new tab. It is the same icon the Rock'n H menu uses.
+- **How to edit:** Site settings → *Scott Hunt Photography Instagram*. Change the handle there; clear it to hide the icon. It appears on the photography Contact page only.
+- **Files changed:**
+  - `.pages.yml`: new Site setting `photoInstagram`.
+  - `content/site.json`: `photoInstagram` set to `@scotthuntphoto`.
+  - `content/pages/contact.json`: the old text line removed.
+  - `build.mjs`: the Contact page shows the icon and handle from `photoInstagram` (new `igHandle` helper).
+  - `src/style.css`: `.page-ig` styles (26 px icon, handle beside it).
+- **To undo:** revert this change in GitHub.
+
 ## 7 December 2026: Curriculum Vitae page, Full CV link on About, Instagram on Contact
 
 Requested by Scott.
