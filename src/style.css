@@ -454,3 +454,8 @@ html.full-lock { overflow: hidden; }
 /* A "Full Artist Statement" link at the end of a gallery introduction: the closing line keeps its extra space above. */
 .statement-text p:has(+ p:last-child > a:only-child) { margin-top: 2em; }
 .statement-text p:last-child:has(> a:only-child) { margin-top: 1.6em; }
+
+/* Curriculum Vitae page: smaller section headings and tighter lists for long reference pages. */
+.prose h3 { font: 400 1.3rem var(--serif); margin: 2em 0 .5em; }
+.prose h3 + ul { margin-top: 0; }
+.prose ul li { margin: 0 0 .35em; }

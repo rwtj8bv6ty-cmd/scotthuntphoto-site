@@ -2,6 +2,19 @@
 
 A plain-language record of design changes to the site. Every change is also kept, with full detail, in the site's GitHub history.
 
+## 7 December 2026: Curriculum Vitae page, Full CV link on About, Instagram on Contact
+
+Requested by Scott.
+
+- **New page:** Curriculum Vitae, at `/cv/` (Pages → Curriculum Vitae in the editor). It is not in the menu; it is reached from the About page, the same way the full artist statement is reached from The Space Between. It ends with a "← Back to About" link.
+- **About:** a "Full CV" link was added at the bottom of the page.
+- **Contact:** an Instagram line, "Instagram: @scotthuntphoto", linking to instagram.com/scotthuntphoto, was added under the opening sentence.
+- **Files changed:**
+  - `content/pages/curriculum-vitae.json`: new page.
+  - `content/pages/about.json`, `content/pages/contact.json`: the links above.
+  - `src/style.css`: smaller section headings (h3) and slightly tighter bulleted lists on text pages, for the CV. No other page used h3 headings.
+- **To undo:** revert this change in GitHub, or delete the page and links in the editor.
+
 ## 5 December 2026: coin intro, names fade in as the coins settle
 
 Requested by Scott.
