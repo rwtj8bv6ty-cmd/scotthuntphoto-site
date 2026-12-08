@@ -2,6 +2,15 @@
 
 A plain-language record of design changes to the site. Every change is also kept, with full detail, in the site's GitHub history.
 
+## 7 December 2026: Full CV and Full Artist Statement links underlined
+
+Requested by Scott.
+
+- **Before:** the small-capitals links (FULL CV, FULL ARTIST STATEMENT and the "← Back" links at the end of the CV and the artist statement) had no underline.
+- **After:** they have a thin 1 px underline set a little below the letters, so they read clearly as links. Hover still brightens them to the accent color.
+- **Files changed:** `src/style.css` (the same rule as the 7 December Full CV link style).
+- **To undo:** change `text-decoration: underline` back to `text-decoration: none` in that rule, or revert this change in GitHub.
+
 ## 7 December 2026: About page, new shorter bio; Full CV link styled like Full Artist Statement
 
 Requested by Scott.
