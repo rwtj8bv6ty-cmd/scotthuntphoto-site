@@ -2,6 +2,18 @@
 
 A plain-language record of design changes to the site. Every change is also kept, with full detail, in the site's GitHub history.
 
+## 7 December 2026: About page, new shorter bio; Full CV link styled like Full Artist Statement
+
+Requested by Scott.
+
+- **Before:** the About page was a long bio listing awards, exhibitions and clients with dates, ending in a plain "Full CV" link.
+- **After:** a shorter professional bio in four paragraphs (written with Scott). The detailed record now lives on the Curriculum Vitae page. The "Full CV" link at the bottom is set in the same small capitals, size, color and letter spacing as the "Full Artist Statement" link on The Space Between page, and brightens to the accent color on hover. The "← Back to About" link at the end of the CV page picks up the same style.
+- **Files changed:**
+  - `content/pages/about.json`: new bio text.
+  - `src/style.css`: the Full Artist Statement link rule now also covers a lone link closing a text page (`.prose > div > p:last-child > a:only-child`).
+- **Note:** on any text page, a final paragraph that is only a link gets this style.
+- **To undo:** revert this change in GitHub.
+
 ## 7 December 2026: Instagram icon in the photography menu
 
 Requested by Scott.
