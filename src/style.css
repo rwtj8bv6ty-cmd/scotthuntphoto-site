@@ -467,3 +467,5 @@ html.full-lock { overflow: hidden; }
 .photo-ig svg { display: block; width: 18px; height: 18px; }
 @media (max-width: 760px) { .side-photo .sidebar nav .nav-ig-photo a.photo-ig { padding-top: 10px; } .photo-ig svg { width: 24px; height: 24px; } }
 .home-menu .photo-ig { color: var(--muted); }
+/* Section breaks in essay pages: a short centered rule, as in the book layout. */
+.prose.essay hr { width: 48px; margin: 2.6em auto; border: 0; border-top: 1px solid var(--muted); opacity: .6; }
