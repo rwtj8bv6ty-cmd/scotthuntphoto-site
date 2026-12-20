@@ -214,6 +214,48 @@ function scaleImage(img, max, quality) {
   x.drawImage(src, 0, 0, tw, th);
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Could not convert the photo'))), 'image/jpeg', quality));
 }
+// Photos larger than this on the long edge (or not JPEGs) are resized to it. 4500px lets a panorama fill a
+// large Retina screen sharply.
+const MAX_PHOTO_EDGE = 4500;
+const MAX_UNTOUCHED_BYTES = 6 * 1024 * 1024;
+// Returns the JPEG as uploaded, with only its EXIF/XMP metadata segments removed, if it is already web-sized and
+// needs no rotation. Otherwise returns null, so the caller resizes it.
+async function webReadyJpeg(file, img) {
+  if (Math.max(img.naturalWidth, img.naturalHeight) > MAX_PHOTO_EDGE || file.size > MAX_UNTOUCHED_BYTES) return null;
+  const b = new Uint8Array(await file.arrayBuffer());
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null; // not a JPEG
+  const keep = [b.subarray(0, 2)];
+  let i = 2;
+  while (i + 4 <= b.length) {
+    if (b[i] !== 0xff) return null;
+    const marker = b[i + 1];
+    if (marker === 0xda) { keep.push(b.subarray(i)); break; } // start of image data: copy the rest unchanged
+    const len = (b[i + 2] << 8) | b[i + 3];
+    const end = i + 2 + len;
+    if (len < 2 || end > b.length) return null;
+    if (marker === 0xe1) { // APP1 holds EXIF and XMP
+      if (exifOrientation(b.subarray(i + 4, end)) > 1) return null; // would need rotating: let the resizer do it
+    } else keep.push(b.subarray(i, end));
+    i = end;
+  }
+  if (keep.length < 2) return null;
+  return new Blob(keep, { type: 'image/jpeg' });
+}
+function exifOrientation(seg) {
+  if (seg.length < 14 || String.fromCharCode(...seg.subarray(0, 4)) !== 'Exif') return 0;
+  const t = seg.subarray(6), le = t[0] === 0x49;
+  const u16 = (o) => (le ? t[o] | (t[o + 1] << 8) : (t[o] << 8) | t[o + 1]);
+  const u32 = (o) => (le ? (t[o] | (t[o + 1] << 8) | (t[o + 2] << 16)) + t[o + 3] * 2 ** 24 : t[o] * 2 ** 24 + ((t[o + 1] << 16) | (t[o + 2] << 8) | t[o + 3]));
+  const ifd = u32(4);
+  if (ifd + 2 > t.length) return 0;
+  const n = u16(ifd);
+  for (let k = 0; k < n; k++) {
+    const e = ifd + 2 + k * 12;
+    if (e + 12 > t.length) return 0;
+    if (u16(e) === 0x0112) return u16(e + 8);
+  }
+  return 0;
+}
 function uniquePhotoPath(folder, name) {
   const base = slugify(name.replace(/\.[^.]+$/, '')) || 'photo';
   let p = `${folder}/${base}.jpg`;
@@ -229,7 +271,9 @@ async function prepareUploads(files, folder) {
     toast(`Preparing photo ${i + 1} of ${files.length}…`);
     try {
       const img = await decodeImage(files[i]);
-      const blob = await scaleImage(img, 2500, 0.86);
+      // A JPEG already sized for the web goes up exactly as exported (sharpening and colour profile intact),
+      // minus camera metadata such as GPS. Anything larger, or not a JPEG, is resized to MAX_PHOTO_EDGE.
+      const blob = (await webReadyJpeg(files[i], img)) || (await scaleImage(img, MAX_PHOTO_EDGE, 0.9));
       const thumb = await scaleImage(img, 400, 0.78);
       const path = uniquePhotoPath(folder, files[i].name);
       S.uploads.set(path, { blob, thumb, url: URL.createObjectURL(blob), thumbUrl: URL.createObjectURL(thumb) });

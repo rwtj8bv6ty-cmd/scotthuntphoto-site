@@ -37,7 +37,10 @@ A Mac app for editing everything on the website, on both sides: Scott Hunt Photo
 - Nothing changes on the website until you press **Publish**. Undo steps back; Discard throws away
   everything not yet published. The website updates about a minute after publishing.
 
-Photos are resized to 2500 pixels on the long side before uploading (HEIC from an iPhone is converted to JPEG).
+Photos: a JPEG up to 4500 pixels on the long side (and under 6 MB) is uploaded exactly as exported, so its sizing,
+sharpening and colour profile reach the website unchanged; only its camera metadata (EXIF/XMP, including GPS) is removed.
+Larger photos, rotated phone photos, and other formats (HEIC from an iPhone, PNG, TIFF) are resized to 4500 pixels on
+the long side and saved as JPEG.
 A photo file is deleted from the website only when nothing uses it any more.
 
 ## How it works (for developers)
