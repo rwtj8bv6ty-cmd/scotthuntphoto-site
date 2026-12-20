@@ -2,6 +2,20 @@
 
 A plain-language record of design changes to the site. Every change is also kept, with full detail, in the site's GitHub history.
 
+## 19 December 2026: Mac app keeps photos as exported; panoramas up to 4500px
+
+Requested by Scott.
+
+- **Before:** the Mac app resized every uploaded photo to 2500px on the long edge and re-saved it as a new JPEG. That removed the colour profile, softened the image and undid the output sharpening from Photoshop, so a 3000px panorama went up at 2500px.
+- **After:** a JPEG up to 4500px on the long edge (and under 6 MB) is uploaded exactly as exported. Only its camera metadata (EXIF/XMP, including GPS location) is removed. Larger photos, phone photos that need rotating, and other formats (HEIC, PNG, TIFF) are resized to 4500px, at slightly higher quality than before.
+- **Why 4500px:** a panorama can fill about 2250 points across a large Retina screen such as a Studio Display, which is about 4500 actual pixels.
+- **Not changed:** photos already on the site. The Space Between photos were resized to 2400px when the gallery was first built (13 Oct 2026), and photos uploaded since then were resized to 2500px; re-upload any you want at full size.
+- **Files changed:**
+  - `mac-app/web/app.js` (Mac app branch): new `webReadyJpeg` step before resizing; resize limit `MAX_PHOTO_EDGE` raised from 2500 to 4500.
+  - `mac-app/README.md` (Mac app branch) and `README.md`: photo size guidance.
+- **To use it:** download and install the new Mac app (see `mac-app/README.md`).
+- **To undo:** revert this change in GitHub.
+
 ## 7 December 2026: Full CV and Full Artist Statement links underlined
 
 Requested by Scott.

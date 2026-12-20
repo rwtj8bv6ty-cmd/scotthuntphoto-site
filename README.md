@@ -54,4 +54,4 @@ Site settings → *Home page slideshow*: choose the photos that fade in behind y
 
 ## Technical notes
 - `content/` holds all text and gallery lists (JSON); `photos/` holds images; `build.mjs` turns them into the site in `dist/` with no dependencies (`node build.mjs`).
-- Upload photos sized for the web (about 2500px on the long edge, JPEG quality ~80) so pages load quickly.
+- Upload photos sized for the web: about 2500px on the long edge for most photos, and up to 4500px wide for panoramas (JPEG quality ~80, sRGB). The Mac app uploads JPEGs up to 4500px exactly as exported (removing only camera metadata such as GPS) and resizes anything larger to 4500px.
